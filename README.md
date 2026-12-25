@@ -57,7 +57,7 @@ Design a card, hand it out as a QR code, and it stands up in AR when scanned. Th
 - Holographic foil written as a diffraction shader, and gold leaf on the same path.
 - The Android build is installed on an emulator and used by a script in CI on every push.
 
-[Web app](https://agreeablestructure95.github.io/holocard-app/) · [Code and write-up](https://github.com/agreeablestructure95/holocard-app)
+[Web app](https://agreeablestructure95.github.io/holocard-app/) · [Android app](https://github.com/agreeablestructure95/holocard-app/releases/latest/download/HoloCard.apk) · [Code and write-up](https://github.com/agreeablestructure95/holocard-app)
 
 ## Other work
 
