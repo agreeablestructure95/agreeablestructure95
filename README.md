@@ -47,11 +47,22 @@ Rules, a TF-IDF model and multilingual E5 embeddings, blended on validation data
 
 [Live demo](https://agreeablestructure95.github.io/tripwire/) · [Code and write-up](https://github.com/agreeablestructure95/tripwire)
 
+## HoloCard, AR business cards for web and Android
+
+[![Making an engraved card in HoloCard](https://raw.githubusercontent.com/agreeablestructure95/holocard-app/main/docs/make.jpg)](https://agreeablestructure95.github.io/holocard-app/)
+
+Design a card, hand it out as a QR code, and it stands up in AR when scanned. There is no backend: each card is compressed into its own link.
+
+- AR that needs no WebXR: QR corners tracked in a worker, pose from a homography refined with Gauss-Newton, tested on synthetic video to 1.5 px or less in six of seven poses.
+- Holographic foil written as a diffraction shader, and gold leaf on the same path.
+- The Android build is installed on an emulator and used by a script in CI on every push.
+
+[Web app](https://agreeablestructure95.github.io/holocard-app/) · [Android app](https://github.com/agreeablestructure95/holocard-app/releases/latest/download/HoloCard.apk) · [Code and write-up](https://github.com/agreeablestructure95/holocard-app)
+
 ## Other work
 
 | Project | What it is | Stack |
 |---|---|---|
-| [HoloCard](https://github.com/agreeablestructure95/holocard-app) | AR business cards: profile editor, QR sharing and a 3D card viewer in the browser | React, Three.js, Node, PostgreSQL |
 | [F1 Lap Time Predictor](https://github.com/agreeablestructure95/F1-Lap-Predictor-AI-Project) | Small regression exercise predicting lap times per tyre compound | Python, scikit-learn |
 
 ## Building next
