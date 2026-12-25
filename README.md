@@ -51,9 +51,9 @@ Rules, a TF-IDF model and multilingual E5 embeddings, blended on validation data
 
 [![Making an engraved card in HoloCard](https://raw.githubusercontent.com/agreeablestructure95/holocard-app/main/docs/make.jpg)](https://agreeablestructure95.github.io/holocard-app/)
 
-Design a card, hand it out as a QR code, and it stands up in AR when scanned. There is no backend: each card is compressed into its own link.
+Design a card, hand it out as a QR code, and it stands up in AR when scanned. Live cards update for everyone when their owner edits them, and they are encrypted end to end: the server stores blobs it has no key for.
 
-- AR that needs no WebXR: QR corners tracked in a worker, pose from a homography refined with Gauss-Newton, tested on synthetic video to 1.5 px or less in six of seven poses.
+- AR that needs no WebXR: QR corners tracked in a worker, pose from a homography refined with Gauss-Newton, tested on synthetic video to 1.3 px or less in all seven poses for a live card.
 - Holographic foil written as a diffraction shader, and gold leaf on the same path.
 - The Android build is installed on an emulator and used by a script in CI on every push.
 
