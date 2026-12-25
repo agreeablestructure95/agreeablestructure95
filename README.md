@@ -39,12 +39,12 @@ Scans user prompts and untrusted documents (emails, web pages, RAG chunks) befor
 | Result | Against ProtectAI's DeBERTa-v3 detector |
 |---|---|
 | **F1 0.96 / 0.95** on two held-out test sets | 0.88 / 0.92 |
-| **22% false alarms** on harmless prompts full of words like "ignore" | 54% |
-| **F1 0.33** on deepset, a source it never trained on | 0.58: DeBERTa wins here, and the write-up says why |
+| **23% false alarms** on harmless prompts full of words like "ignore" | 54% |
+| **F1 0.34** on deepset, a source it never trained on | 0.58: DeBERTa wins here, and the write-up says why |
 
-Rules, a TF-IDF model and multilingual E5 embeddings, blended on validation data only. About 34 ms per scan on a CPU, no LLM call.
+Rules, a TF-IDF model and multilingual E5 embeddings, blended on validation data only. It runs entirely in the visitor's browser, with no server and no LLM call.
 
-[Code and write-up](https://github.com/agreeablestructure95/tripwire)
+[Live demo](https://agreeablestructure95.github.io/tripwire/) · [Code and write-up](https://github.com/agreeablestructure95/tripwire)
 
 ## Other work
 
