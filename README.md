@@ -59,23 +59,42 @@ Design a card, hand it out as a QR code, and it stands up in AR when scanned. Li
 
 [Web app](https://agreeablestructure95.github.io/holocard-app/) · [Android app](https://github.com/agreeablestructure95/holocard-app/releases/latest/download/HoloCard.apk) · [Code and write-up](https://github.com/agreeablestructure95/holocard-app)
 
-## Other work
+## Request for Answers, cited answers from the internet's own standards
 
-| Project | What it is | Stack |
-|---|---|---|
-| [F1 Lap Time Predictor](https://github.com/agreeablestructure95/F1-Lap-Predictor-AI-Project) | Small regression exercise predicting lap times per tyre compound | Python, scikit-learn |
+[![Request for Answers, on green-bar printer paper](https://raw.githubusercontent.com/agreeablestructure95/request-for-answers/main/docs/home.jpg)](https://github.com/agreeablestructure95/request-for-answers)
+
+Retrieval over 772 RFCs with a language model on top. Every claim must come with an exact quote, and the server drops any claim whose quote isn't in the source.
+
+| Result | On 577 real Stack Exchange questions kept out of training |
+|---|---|
+| **48%** exact section in the top five | 23% for the same embedding model off the shelf, 19% for keyword search |
+| **77%** right RFC in the top five | 50% and 40% |
+| **25 ms** per search | On two CPU cores, with a 33 MB model |
+
+- The benchmark is built from people's own citations: 1,853 questions answered with "see RFC 7231, section 4.3.1".
+- Only the question encoder is fine-tuned, so each training step scores against all 41,721 passages, on a CPU.
+- A popular reranker was tested and dropped: two seconds slower and no better.
+
+[Code and write-up](https://github.com/agreeablestructure95/request-for-answers)
+
+## Ten Laps Ahead, Formula 1 pace forecasts that score themselves
+
+[![A race stopped at lap 20 with the forecast and what happened](https://raw.githubusercontent.com/agreeablestructure95/ten-laps-ahead/main/docs/page.jpg)](https://agreeablestructure95.github.io/ten-laps-ahead/)
+
+Stop any 2026 race at any lap, see each driver's next ten laps on the same tyres, then see what happened. Trained on 2023 and 2024 and tested on a season with new cars. It beats "no change" in 21 of 23 races, by 6% overall, and the page says how small that is.
+
+[Live demo](https://agreeablestructure95.github.io/ten-laps-ahead/) · [Code and write-up](https://github.com/agreeablestructure95/ten-laps-ahead)
 
 ## Building next
 
-- **RAG engine with an evaluation harness**: retrieval and answer quality measured, not eyeballed.
-- **Agents and security tools**: a job-search agent, a threat-intel copilot, and an on-chain credential verifier.
-- **Edge AI compression benchmark**: quantisation, pruning and distillation on public models, with size, latency and accuracy trade-offs on an interactive site.
+- **Agents and security**: a threat-intel copilot, a job-search agent and an on-chain credential verifier.
+- **Edge AI compression benchmark**: quantisation, pruning and distillation on public models, with size, latency and accuracy trade-offs.
 - **Unmask v2**: CLIP ViT-L/14 with LN-tuning on a GPU, plus cross-dataset tests on FaceForensics++ and Celeb-DF.
 
 ## Tools
 
-- **ML:** Python, PyTorch, Hugging Face Transformers, scikit-learn, ONNX Runtime, OpenCV
-- **LLM and security:** prompt-injection defence, sentence embeddings, evaluation on held-out data
+- **ML:** Python, PyTorch, Hugging Face Transformers, scikit-learn, LightGBM, ONNX Runtime, OpenCV
+- **LLM and security:** retrieval-augmented generation, embedding fine-tuning, prompt-injection defence, evaluation on held-out data
 - **Backend:** FastAPI, Flask, Node.js, Express, REST APIs, MongoDB, PostgreSQL
-- **Frontend:** React, JavaScript, HTML, CSS
-- **Shipping:** Docker, GitHub Actions, Hugging Face Spaces
+- **Frontend:** React, TypeScript, Three.js, HTML, CSS
+- **Shipping:** Docker, GitHub Actions, GitHub Pages, Cloudflare Workers, Android via Capacitor
