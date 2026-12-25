@@ -20,15 +20,16 @@ Upload a photo or video and get a calibrated verdict, a heatmap of the evidence,
 |---|---|
 | **0.961 AUC** | Face swaps: 658 DFDC videos never used in training |
 | **0.889 / 0.888 AUC** | AI images from BigGAN and Midjourney, two generators left out of training entirely |
-| **178 KB** | Per detector checkpoint: only CLIP's LayerNorms and a linear head are tuned |
+| **0 uploads** | Runs in the visitor's browser, with Grad-CAM derived by hand because browsers have no autograd |
 
 What went into it:
 
 - Found and removed two shortcuts that had inflated the first AI-image score from an honest 0.94 to 0.98: GenImage's JPEG-versus-PNG bias, and a resizing step in my own pipeline.
 - Video split by video, never by frame; generators held out; scores temperature-calibrated.
-- FastAPI service, a custom web interface, Docker, CI, ONNX INT8 export, and a Kaggle notebook for GPU training.
+- A frozen CLIP encoder with one small trained head per detector; both share a single 101 MB download.
+- FastAPI service, a custom web interface, Docker, CI, ONNX export, and a Kaggle notebook for GPU training.
 
-[Code and write-up](https://github.com/agreeablestructure95/deepfake-detector)
+[Live demo](https://agreeablestructure95.github.io/deepfake-detector/) · [Code and write-up](https://github.com/agreeablestructure95/deepfake-detector)
 
 ## Tripwire, a prompt-injection firewall for LLM apps
 
