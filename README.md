@@ -59,9 +59,21 @@ Design a card, hand it out as a QR code, and it stands up in AR when scanned. Li
 
 [Web app](https://agreeablestructure95.github.io/holocard-app/) · [Android app](https://github.com/agreeablestructure95/holocard-app/releases/latest/download/HoloCard.apk) · [Code and write-up](https://github.com/agreeablestructure95/holocard-app)
 
+## Razorcut, a video editor you can talk to
+
+[![Razorcut with a plan marked in red on the timeline and transcript](https://raw.githubusercontent.com/agreeablestructure95/razorcut/main/docs/plan.png)](https://github.com/agreeablestructure95/razorcut)
+
+Ask for an edit by voice or in writing. It marks the cuts on a real timeline in grease pencil, waits for a yes, and one undo takes the whole plan back. Decoding, Whisper transcription, Real-ESRGAN upscaling to 8K and RIFE frame interpolation all run in the browser, so footage never leaves the computer.
+
+- Every change, by hand or by the assistant, is an operation on an immutable timeline. 500 splits in a row on a 70-minute recording keep 95% of frames within 21 ms.
+- The language model only suggests steps. Each one is checked against the project, and unknown files or impossible ranges are dropped.
+- Stabilising, pitch-safe speed changes and the export limiter are written from scratch and tested.
+
+[Code and write-up](https://github.com/agreeablestructure95/razorcut)
+
 ## Request for Answers, cited answers from the internet's own standards
 
-[![Request for Answers, on green-bar printer paper](https://raw.githubusercontent.com/agreeablestructure95/request-for-answers/main/docs/home.jpg)](https://github.com/agreeablestructure95/request-for-answers)
+[![Request for Answers, on green-bar printer paper](https://raw.githubusercontent.com/agreeablestructure95/request-for-answers/main/docs/home.jpg)](https://request-for-answers-six.vercel.app/)
 
 Retrieval over 772 RFCs with a language model on top. Every claim must come with an exact quote, and the server drops any claim whose quote isn't in the source.
 
@@ -75,7 +87,7 @@ Retrieval over 772 RFCs with a language model on top. Every claim must come with
 - Only the question encoder is fine-tuned, so each training step scores against all 41,721 passages, on a CPU.
 - A popular reranker was tested and dropped: two seconds slower and no better.
 
-[Code and write-up](https://github.com/agreeablestructure95/request-for-answers)
+[Live demo](https://request-for-answers-six.vercel.app/) · [Code and write-up](https://github.com/agreeablestructure95/request-for-answers)
 
 ## Ten Laps Ahead, Formula 1 pace forecasts that score themselves
 
