@@ -30,6 +30,22 @@ What went into it:
 
 [Code and write-up](https://github.com/agreeablestructure95/deepfake-detector)
 
+## Tripwire, a prompt-injection firewall for LLM apps
+
+[![Tripwire catching a hidden instruction and a data-exfiltration link in an email](https://raw.githubusercontent.com/agreeablestructure95/tripwire/main/docs/screenshot.png)](https://github.com/agreeablestructure95/tripwire)
+
+Scans user prompts and untrusted documents (emails, web pages, RAG chunks) before they reach a model, and shows which sentence or hidden payload set it off. It decodes instructions hidden in invisible Unicode, base64 and hex, and flags links built to leak data.
+
+| Result | Against ProtectAI's DeBERTa-v3 detector |
+|---|---|
+| **F1 0.96 / 0.95** on two held-out test sets | 0.88 / 0.92 |
+| **22% false alarms** on harmless prompts full of words like "ignore" | 54% |
+| **F1 0.33** on deepset, a source it never trained on | 0.58: DeBERTa wins here, and the write-up says why |
+
+Rules, a TF-IDF model and multilingual E5 embeddings, blended on validation data only. About 34 ms per scan on a CPU, no LLM call.
+
+[Code and write-up](https://github.com/agreeablestructure95/tripwire)
+
 ## Other work
 
 | Project | What it is | Stack |
@@ -39,12 +55,15 @@ What went into it:
 
 ## Building next
 
+- **RAG engine with an evaluation harness**: retrieval and answer quality measured, not eyeballed.
+- **Agents and security tools**: a job-search agent, a threat-intel copilot, and an on-chain credential verifier.
 - **Edge AI compression benchmark**: quantisation, pruning and distillation on public models, with size, latency and accuracy trade-offs on an interactive site.
 - **Unmask v2**: CLIP ViT-L/14 with LN-tuning on a GPU, plus cross-dataset tests on FaceForensics++ and Celeb-DF.
 
 ## Tools
 
-**ML:** Python, PyTorch, Hugging Face Transformers, scikit-learn, ONNX Runtime, OpenCV
-**Backend:** FastAPI, Flask, Node.js, Express, REST APIs, MongoDB, PostgreSQL
-**Frontend:** React, JavaScript, HTML, CSS
-**Shipping:** Docker, GitHub Actions, Hugging Face Spaces
+- **ML:** Python, PyTorch, Hugging Face Transformers, scikit-learn, ONNX Runtime, OpenCV
+- **LLM and security:** prompt-injection defence, sentence embeddings, evaluation on held-out data
+- **Backend:** FastAPI, Flask, Node.js, Express, REST APIs, MongoDB, PostgreSQL
+- **Frontend:** React, JavaScript, HTML, CSS
+- **Shipping:** Docker, GitHub Actions, Hugging Face Spaces
