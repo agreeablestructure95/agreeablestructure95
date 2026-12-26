@@ -71,9 +71,9 @@ Ask for an edit by voice or in writing. It marks the cuts on a real timeline in 
 
 [Code and write-up](https://github.com/agreeablestructure95/razorcut)
 
-## Request for Answers, cited answers from the internet's own standards
+## Normative, cited answers from the internet's own standards
 
-[![Request for Answers, on green-bar printer paper](https://raw.githubusercontent.com/agreeablestructure95/request-for-answers/main/docs/home.jpg)](https://request-for-answers-six.vercel.app/)
+[![Normative, on green-bar printer paper](https://raw.githubusercontent.com/agreeablestructure95/normative/main/docs/home.jpg)](https://request-for-answers-six.vercel.app/)
 
 Retrieval over 772 RFCs with a language model on top. Every claim must come with an exact quote, and the server drops any claim whose quote isn't in the source.
 
@@ -87,15 +87,15 @@ Retrieval over 772 RFCs with a language model on top. Every claim must come with
 - Only the question encoder is fine-tuned, so each training step scores against all 41,721 passages, on a CPU.
 - A popular reranker was tested and dropped: two seconds slower and no better.
 
-[Live demo](https://request-for-answers-six.vercel.app/) · [Code and write-up](https://github.com/agreeablestructure95/request-for-answers)
+[Live demo](https://request-for-answers-six.vercel.app/) · [Code and write-up](https://github.com/agreeablestructure95/normative)
 
-## Ten Laps Ahead, Formula 1 pace forecasts that score themselves
+## Paceline, Formula 1 pace forecasts that score themselves
 
-[![A race stopped at lap 20 with the forecast and what happened](https://raw.githubusercontent.com/agreeablestructure95/ten-laps-ahead/main/docs/page.jpg)](https://agreeablestructure95.github.io/ten-laps-ahead/)
+[![A race stopped at lap 20 with the forecast and what happened](https://raw.githubusercontent.com/agreeablestructure95/paceline/main/docs/page.jpg)](https://agreeablestructure95.github.io/paceline/)
 
 Stop any 2026 race at any lap, see each driver's next ten laps on the same tyres, then see what happened. Trained on 2023 and 2024 and tested on a season with new cars. It beats "no change" in 21 of 23 races, by 6% overall, and the page says how small that is.
 
-[Live demo](https://agreeablestructure95.github.io/ten-laps-ahead/) · [Code and write-up](https://github.com/agreeablestructure95/ten-laps-ahead)
+[Live demo](https://agreeablestructure95.github.io/paceline/) · [Code and write-up](https://github.com/agreeablestructure95/paceline)
 
 ## Building next
 
