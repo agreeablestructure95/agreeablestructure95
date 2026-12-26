@@ -6,7 +6,7 @@ I build machine-learning systems that hold up outside the notebook: measured on 
 - **Integrated M.Tech, Computer Science, VIT Vellore**: graduating 2027
 - **Bengaluru, India (IST)**: open to full-time remote roles from July 2027
 
-[Email](mailto:siddharth.selvan@gmail.com) · [LinkedIn](https://www.linkedin.com/in/siddharth-thamarai-selvan-443687273/)
+[Portfolio](https://agreeablestructure95.github.io/) · [Email](mailto:siddharth.selvan@gmail.com) · [LinkedIn](https://www.linkedin.com/in/siddharth-thamarai-selvan-443687273/)
 
 ---
 
