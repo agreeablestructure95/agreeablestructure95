@@ -37,7 +37,7 @@ class Font:
             f.set_quadratic_to_func(lambda a, b, e, g_, c, n=n: c.append("Q" + n(a, b) + " " + n(e, g_))); f.set_cubic_to_func(lambda a, b, e, g_, h, i, c, n=n: c.append("C" + n(a, b) + " " + n(e, g_) + " " + n(h, i))); f.set_close_path_func(lambda c: c.append("Z"))
             self.font.draw_glyph(g.codepoint, f, pen); d += pen; at += p.x_advance * k
         self.width = width; return f'<path fill="{fill}" d="{"".join(d)}"{extra}/>'
-NAME, LABEL, BODY = Font("archivo-name"), Font("archivo-label"), Font("source-sans")
+BRUSH, BODY = Font("protest-revolution"), Font("source-sans")
 
 def smooth(points):
     """A curve through every point."""
@@ -73,82 +73,88 @@ def chameleon(x, y, scale, c, well):
 <circle cx="218" cy="50" r="17" fill="url(#skin)"/><circle cx="218" cy="50" r="17" fill="#fff" opacity=".45"/><circle cx="218" cy="50" r="11" fill="none" stroke="{c["ink"]}" stroke-opacity=".3" stroke-width="1.6"/>
 <circle cx="221" cy="50" r="5.6" fill="{c["ink"]}"><animate attributeName="cx" values="222;222;214;214;222" keyTimes="0;.55;.6;.8;.85" dur="7s" repeatCount="indefinite"/></circle><circle cx="223" cy="48" r="1.7" fill="#fff"/>{lid}</g>'''
 
-INK, SOFT = "#fff3ea", "#cdbfe6"
-SIGNS = {"Unmask": "#ff5c8a", "Tripwire": "#ffb03a", "Normative": "#5fe6a4", "HoloCard": "#b79bff", "Paceline": "#4fdcff"}
-AMBER, PINK, DEAD = "#ffb347", "#ff5c8a", "#5b5274"
+INK, SOFT, GOLD, BLACK = "#fff6ee", "#ffe3d8", "#ffe0a6", "#1a0d0d"
+PAPER, NOW = "#f3e4d3", "#ffb45c"
 
 def lantern(x, y, colour, lit=True):
     """A paper lantern hung at a point on the wire."""
     body = f"M{x - 13} {y + 15}C{x - 23} {y + 24} {x - 23} {y + 42} {x - 13} {y + 51}H{x + 13}C{x + 23} {y + 42} {x + 23} {y + 24} {x + 13} {y + 15}Z"
-    if not lit: return f'<path d="M{x} {y}V{y + 10}" stroke="#1b1030" stroke-width="2"/><path d="{body}" fill="#2a1a48" stroke="{colour}" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>'
-    ribs = "".join(f'<path d="M{x - w} {y + 15 + d}Q{x} {y + 20 + d} {x + w} {y + 15 + d}" fill="none" stroke="#7a2a12" stroke-opacity=".38" stroke-width="1.5"/>' for d, w in ((6, 18), (13, 20.5), (20, 20.5), (27, 18)))
-    return f'<circle cx="{x}" cy="{y + 33}" r="46" fill="{colour}" opacity=".2" filter="url(#haze)"/><path d="M{x} {y}V{y + 10}" stroke="#1b1030" stroke-width="2"/><path d="{body}" fill="{colour}"/><ellipse cx="{x}" cy="{y + 35}" rx="10" ry="12" fill="#fff6d8" opacity=".6"/>{ribs}<path d="M{x - 9} {y + 10}H{x + 9}V{y + 15}H{x - 9}ZM{x - 9} {y + 51}H{x + 9}V{y + 55}H{x - 9}Z" fill="#1b1030"/>'
+    if not lit: return f'<path d="M{x} {y}V{y + 10}" stroke="#1a0d0d" stroke-width="2"/><path d="{body}" fill="#4a0507" stroke="{colour}" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>'
+    ribs = "".join(f'<path d="M{x - w} {y + 15 + d}Q{x} {y + 20 + d} {x + w} {y + 15 + d}" fill="none" stroke="#8a0606" stroke-opacity=".5" stroke-width="1.5"/>' for d, w in ((6, 18), (13, 20.5), (20, 20.5), (27, 18)))
+    return f'<circle cx="{x}" cy="{y + 33}" r="46" fill="{colour}" opacity=".34" filter="url(#haze)"/><path d="M{x} {y}V{y + 10}" stroke="#1a0d0d" stroke-width="2"/><path d="{body}" fill="{colour}"/><ellipse cx="{x}" cy="{y + 35}" rx="10" ry="12" fill="#fff6d8" opacity=".6"/>{ribs}<path d="M{x - 9} {y + 10}H{x + 9}V{y + 15}H{x - 9}ZM{x - 9} {y + 51}H{x + 9}V{y + 55}H{x - 9}Z" fill="#1a0d0d"/>'
+
+def swipe(x, y, w, h, seed):
+    """One stroke of a dry brush: solid in the middle, broken where the bristles run out."""
+    r = random.Random(seed); n = 17; o = []
+    for i in range(n):
+        t = i / (n - 1); edge = abs(t - .5) * 2; a = x + r.uniform(0, 16) + 20 * edge ** 3; e = x + w - r.uniform(0, 70) - 46 * edge ** 2; yy = y + h * t; th = h / n * r.uniform(1.15, 1.75); lift = r.uniform(-3, 3)
+        o.append(f"M{a:.0f} {yy - th / 2:.1f}Q{(a + e) / 2:.0f} {yy - th / 2 + lift - 5:.1f} {e:.0f} {yy - th * .2:.1f}L{e + r.uniform(4, 16):.0f} {yy:.1f}L{e - 6:.0f} {yy + th * .3:.1f}Q{(a + e) / 2:.0f} {yy + th / 2 + lift - 5:.1f} {a + 4:.0f} {yy + th / 2:.1f}Z")
+    return f'<path d="{"".join(o)}" fill="{BLACK}"/>'
 
 def sign(name, x, y, w, h, on, i):
-    """A shop sign with the project's name in neon tube. Its light is on while the demo answers."""
-    c = SIGNS[name]; size = min(22, h * .48); word = lambda fill, extra="": LABEL.text(name, x + w / 2, y + h / 2 + size * .35, size, fill, "middle", extra)
-    board = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9" fill="#170d2b"/>'
-    if not on: return board + f'<rect x="{x + 4}" y="{y + 4}" width="{w - 8}" height="{h - 8}" rx="6" fill="none" stroke="{DEAD}" stroke-width="2"/>' + word(DEAD)
-    tube = f'<rect x="{x + 4}" y="{y + 4}" width="{w - 8}" height="{h - 8}" rx="6" fill="none" stroke="{c}" stroke-width="2.6"/>'
-    return f'<g class="buzz" style="animation-delay:-{i * 2.7}s"><rect x="{x - 6}" y="{y - 6}" width="{w + 12}" height="{h + 12}" rx="16" fill="{c}" opacity=".34" filter="url(#haze)"/>{board}{tube}<g filter="url(#glow)">{word(c)}</g>{word("#fff", f' opacity=".82"')}</g>'
+    """A shop sign with the project's name on it. Its light is on while the demo answers."""
+    word = lambda fill, extra="": BRUSH.text(name, x + w / 2, y + h / 2 + 9, 27, fill, "middle", extra); board = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{BLACK}"/>'
+    frame = lambda c, t: f'<rect x="{x + 4.5}" y="{y + 4.5}" width="{w - 9}" height="{h - 9}" rx="2" fill="none" stroke="{c}" stroke-width="{t}"/>'
+    if not on: return board + frame("#4c4447", 2) + word("#6a6266")
+    return f'<g class="buzz" style="animation-delay:-{i * 2.7}s"><rect x="{x - 6}" y="{y - 6}" width="{w + 12}" height="{h + 12}" rx="12" fill="#ff3b2e" opacity=".55" filter="url(#haze)"/>{board}{frame("#ff3527", 2.8)}<g filter="url(#glow)">{word("#ff3527")}</g>{word(INK)}</g>'
 
 def street(W, top, base, seed, quiet):
     """Two rows of buildings with a few people still awake."""
     r = random.Random(seed); o = []
-    for layer, (fill, lo, hi, warm) in enumerate((("#2c1a50", .45, 1, .10), ("#20123e", .1, .62, .16))):
+    for layer, (fill, lo, hi, warm) in enumerate((("#6f0507", .45, 1, .10), ("#430507", .1, .62, .16))):
         x = -10
         while x < W:
             w = r.randint(58, 104); y = base - (base - top) * r.uniform(lo, hi); o.append(f'<path d="M{x} {base}V{y:.0f}H{x + w}V{base}Z" fill="{fill}"/>')
             for wy in range(int(y) + 13, int(base) - 14, 19):
                 for wx in range(x + 11, x + w - 13, 16):
-                    if r.random() < warm and not quiet(wx, wy): o.append(f'<rect x="{wx}" y="{wy}" width="7" height="9" fill="{r.choice(["#ffcf87", "#ffcf87", "#8fd6ff", "#ff9dbd"])}" opacity="{r.uniform(.3, .75):.2f}"/>')
+                    if r.random() < warm and not quiet(wx, wy): o.append(f'<rect x="{wx}" y="{wy}" width="7" height="9" fill="{r.choice(["#ffcf87", "#ffcf87", "#f3e4d3", "#ff7a5c"])}" opacity="{r.uniform(.3, .75):.2f}"/>')
             x += w + r.randint(0, 5)
     return "".join(o)
 
 def picture(kind, up, day):
-    wide = kind == "wide"; W, H = (860, 590) if wide else (400, 880); P = 36 if wide else 24; o = []; r = random.Random(7)
-    good = sum(up.values()); well = good == len(up); say = f"{good} of {len(up)} live demos answering"; when = f"checked {day.day} {day:%B %Y}"; ground = 520 if wide else 800
-    foil = ["#5fe6a4", "#4fdcff", "#b79bff", "#ff7fb0", "#ffb45e", "#f2e66b"] if well else ["#8d86a3", "#a29bb8", "#7f7896", "#9a93b0", "#8a839f", "#a8a1bd"]
-    skin = "".join(f'<stop offset="{i / 5:.2f}" stop-color="{k}">' + f'<animate attributeName="stop-color" values="{";".join(foil[i:] + foil[:i] + [k])}" dur="18s" repeatCount="indefinite"/></stop>' for i, k in enumerate(foil))
-    o.append(f'<style>.rain{{animation:fall .9s linear infinite}}@keyframes fall{{from{{transform:translate(18px,-90px)}}to{{transform:none}}}}.buzz{{animation:buzz 13s infinite}}@keyframes buzz{{0%,91%,93%,95%,100%{{opacity:1}}92%{{opacity:.55}}94%{{opacity:.7}}}}@media (prefers-reduced-motion:reduce){{.rain,.buzz{{animation:none}}}}</style>'
-      f'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1140"/><stop offset=".5" stop-color="#41205f"/><stop offset=".86" stop-color="#8a2f66"/><stop offset="1" stop-color="#8a2f66"/></linearGradient><linearGradient id="wet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0f31"/><stop offset="1" stop-color="#0f0820"/></linearGradient>'
-      f'<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="250" y2="10">{skin}</linearGradient><clipPath id="card"><rect width="{W}" height="{H}" rx="28"/></clipPath><filter id="haze" x="-60%" y="-90%" width="220%" height="280%"><feGaussianBlur stdDeviation="14"/></filter><filter id="glow" x="-20%" y="-70%" width="140%" height="240%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2 5"/></filter></defs><g clip-path="url(#card)">')
-    o.append(f'<rect width="{W}" height="{H}" fill="url(#sky)"/>{street(W, 190 if wide else 420, ground, 11 if wide else 5, (lambda x, y: 372 < y < 445 and any(abs(x + 3 - c) < 72 for c in (96, 240, 388, 560, 770))) if wide else (lambda x, y: y < 608))}')
+    wide = kind == "wide"; W, H = (860, 624) if wide else (400, 900); P = 36 if wide else 24; o = []; r = random.Random(7)
+    good = sum(up.values()); well = good == len(up); say = f"{good} of {len(up)} live demos answering"; when = f"checked {day.day} {day:%B %Y}"; ground = 552 if wide else 824
+    coat = ["#fff0da", "#f6c78f", "#dba578", "#f3e4d3", "#ffd08a", "#c98a5e"] if well else ["#77787d", "#8b8c91", "#66676c", "#808187", "#5d5e62", "#8f9095"]
+    skin = "".join(f'<stop offset="{i / 5:.2f}" stop-color="{k}">' + f'<animate attributeName="stop-color" values="{";".join(coat[i:] + coat[:i] + [k])}" dur="18s" repeatCount="indefinite"/></stop>' for i, k in enumerate(coat))
+    o.append(f'<style>.rain{{animation:fall .9s linear infinite}}@keyframes fall{{from{{transform:translate(18px,-90px)}}to{{transform:none}}}}.buzz{{animation:buzz 13s infinite}}@keyframes buzz{{0%,91%,93%,95%,100%{{opacity:1}}92%{{opacity:.6}}94%{{opacity:.75}}}}@media (prefers-reduced-motion:reduce){{.rain,.buzz{{animation:none}}}}</style>'
+      f'<defs><radialGradient id="sky" gradientUnits="userSpaceOnUse" cx="{590 if wide else 190}" cy="{270 if wide else 345}" r="{560 if wide else 470}"><stop offset="0" stop-color="#ee1212"/><stop offset=".34" stop-color="#cf0405"/><stop offset=".72" stop-color="#ab0202"/><stop offset="1" stop-color="#7d0405"/></radialGradient><linearGradient id="wet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d0d"/><stop offset="1" stop-color="#0d0606"/></linearGradient>'
+      f'<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="250" y2="10">{skin}</linearGradient><clipPath id="card"><rect width="{W}" height="{H}" rx="18"/></clipPath><filter id="haze" x="-60%" y="-90%" width="220%" height="280%"><feGaussianBlur stdDeviation="14"/></filter><filter id="glow" x="-20%" y="-70%" width="140%" height="240%"><feGaussianBlur stdDeviation="3.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2 5"/></filter><filter id="ink" x="-10%" y="-10%" width="125%" height="125%"><feDropShadow dx="6" dy="6" stdDeviation="0" flood-color="{BLACK}"/></filter></defs><g clip-path="url(#card)">')
+    texts = (96, 240, 388, 560, 770); o.append(f'<rect width="{W}" height="{H}" fill="url(#sky)"/>{street(W, 225 if wide else 440, ground, 11 if wide else 5, (lambda x, y: 398 < y < 474 and any(abs(x + 3 - c) < 74 for c in texts)) if wide else (lambda x, y: y < 634))}')
     signs = []; n = len(DEMOS)
     if wide:
-        gap, w, h = 14, (W - 2 * P - 14 * (n - 1)) / n, 48; signs = [sign(k, P + i * (w + gap), ground - 62, w, h, up[k], i) for i, k in enumerate(DEMOS)]
+        gap, w, h = 14, (W - 2 * P - 14 * (n - 1)) / n, 52; signs = [sign(k, P + i * (w + gap), ground - 66, w, h, up[k], i) for i, k in enumerate(DEMOS)]
     else:
-        w, h = (W - 2 * P - 12) / 2, 46; spots = [(P, 0), (P + w + 12, 0), (P, 1), (P + w + 12, 1), (P + (w + 12) / 2, 2)]; signs = [sign(k, x, ground - 186 + row * 60, w, h, up[k], i) for i, (k, (x, row)) in enumerate(zip(DEMOS, spots))]
+        w, h = (W - 2 * P - 12) / 2, 50; spots = [(P, 0), (P + w + 12, 0), (P, 1), (P + w + 12, 1), (P + (w + 12) / 2, 2)]; signs = [sign(k, x, ground - 192 + row * 62, w, h, up[k], i) for i, (k, (x, row)) in enumerate(zip(DEMOS, spots))]
     o.append(f'<rect y="{ground}" width="{W}" height="{H - ground}" fill="url(#wet)"/>')
     last = signs if wide else signs[2:]
-    o.append(f'<g opacity=".5" filter="url(#blur)" transform="translate(0 {2 * ground}) scale(1 -1)"><svg y="{ground - (H - ground)}" width="{W}" height="{H - ground}" viewBox="0 {ground - (H - ground)} {W} {H - ground}">{"".join(last)}</svg></g>' + "".join(signs))
+    o.append(f'<g opacity=".55" filter="url(#blur)" transform="translate(0 {2 * ground}) scale(1 -1)"><svg y="{ground - (H - ground)}" width="{W}" height="{H - ground}" viewBox="0 {ground - (H - ground)} {W} {H - ground}">{"".join(last)}</svg></g>' + "".join(signs))
     if wide:
-        o.append(NAME.text("Siddharth T. Selvan", P, 78, 47, INK)); o.append(BODY.text("I build machine learning and test it on data it has never seen.", P, 114, 22.5, INK))
-        o.append(LABEL.text(say, W - P, 62, 15, "#8dffc4" if well else "#ff9c8f", "end")); o.append(BODY.text(when, W - P, 81, 14, SOFT, "end"))
-        pts = [(-20, 318), (96, 322), (240, 320), (388, 322), (560, 318), (680, 308)]; hang = [96, 240, 388, 560]; bud = (786, 262); cx, cy, k = 396, 142, 1.16
+        o.append(swipe(16, 34, 738, 70, 4)); o.append(BRUSH.text("Siddharth T. Selvan", P + 4, 95, 82, INK)); o.append(BODY.text("I build machine learning and test it on data it has never seen.", P, 146, 20.5, INK))
+        o.append(BRUSH.text(say, W - P, 141, 18.5, GOLD if well else INK, "end")); o.append(BODY.text(when, W - P, 161, 14, SOFT, "end"))
+        pts = [(-20, 346), (96, 350), (240, 348), (388, 350), (560, 346), (680, 336)]; bud = (786, 290); cx, cy, k = 396, 170, 1.16
     else:
-        o.append(NAME.text("Siddharth", P, 66, 43, INK)); o.append(NAME.text("T. Selvan", P, 110, 43, INK))
-        for i, l in enumerate(("I build machine learning and test", "it on data it has never seen.")): o.append(BODY.text(l, P, 146 + 26 * i, 21, INK))
-        o.append(LABEL.text(say, P, 214, 16, "#8dffc4" if well else "#ff9c8f")); o.append(BODY.text(when, P, 235, 15, SOFT))
-        pts = [(-20, 392), (90, 394), (200, 392), (330, 386)]; hang = []; bud = (366, 316); cx, cy, k = 38, 238, 1.02
-    d = smooth(pts); o.append(f'<path d="{d}" fill="none" stroke="#120926" stroke-width="7" stroke-linecap="round"/><path d="{d}" fill="none" stroke="#ff9ec4" stroke-opacity=".55" stroke-width="1.6" transform="translate(0 -2.6)"/>')
-    ex, ey = pts[-1]; o.append(f'<path d="M{ex} {ey}C{ex + (bud[0] - ex) * .5:.0f} {ey - 4} {bud[0]} {bud[1] + 34} {bud[0]} {bud[1] - 2}" fill="none" stroke="{SOFT}" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="1 9"/>')
+        o.append(swipe(6, 30, 356, 132, 9)); o.append(BRUSH.text("Siddharth", P, 86, 77, INK)); o.append(BRUSH.text("T. Selvan", P, 152, 77, INK))
+        for i, l in enumerate(("I build machine learning and test", "it on data it has never seen.")): o.append(BODY.text(l, P, 194 + 26 * i, 21, INK))
+        o.append(BRUSH.text(say, P, 252, 21, GOLD if well else INK)); o.append(BODY.text(when, P, 273, 15, SOFT))
+        pts = [(-20, 428), (90, 430), (200, 428), (330, 422)]; bud = (366, 352); cx, cy, k = 38, 274, 1.02
+    d = smooth(pts); o.append(f'<path d="{d}" fill="none" stroke="{BLACK}" stroke-width="7" stroke-linecap="round"/><path d="{d}" fill="none" stroke="#ff8a6e" stroke-opacity=".6" stroke-width="1.5" transform="translate(0 -2.6)"/>')
+    ex, ey = pts[-1]; o.append(f'<path d="M{ex} {ey}C{ex + (bud[0] - ex) * .5:.0f} {ey - 4} {bud[0]} {bud[1] + 34} {bud[0]} {bud[1] - 2}" fill="none" stroke="{BLACK}" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/>')
     if wide:
-        for i, (x, (a, b, e)) in enumerate(zip(hang, STORY)):
-            now = i == 3; o.append(lantern(x, 322, PINK if now else AMBER)); o.append(LABEL.text(a, x, 396, 16.5, "#ff9dbd" if now else INK, "middle")); o.append(BODY.text(b, x, 416, 16, INK, "middle")); o.append(BODY.text(e, x, 435, 16, SOFT, "middle"))
-        a, b, e = NEXT; o.append(LABEL.text(a, 770, 396, 16.5, "#ff9dbd", "middle")); o.append(BODY.text(b, 770, 416, 16, INK, "middle")); o.append(BODY.text(e, 770, 435, 16, INK, "middle"))
-        o.append(f'<path d="M770 378C770 360 784 346 786 330" fill="none" stroke="#ff9dbd" stroke-width="1.8" stroke-dasharray="1 6" stroke-linecap="round"/>')
+        for i, (x, (a, b, e)) in enumerate(zip(texts, STORY)):
+            now = i == 3; o.append(lantern(x, 350, NOW if now else PAPER)); o.append(BRUSH.text(a, x, 428, 23, GOLD if now else INK, "middle")); o.append(BODY.text(b, x, 448, 16, INK, "middle")); o.append(BODY.text(e, x, 467, 16, SOFT, "middle"))
+        a, b, e = NEXT; o.append(BRUSH.text(a, 770, 428, 23, GOLD, "middle")); o.append(BODY.text(b, 770, 448, 16, INK, "middle")); o.append(BODY.text(e, 770, 467, 16, INK, "middle"))
+        o.append(f'<path d="M770 406C770 390 784 376 786 358" fill="none" stroke="{GOLD}" stroke-width="1.8" stroke-dasharray="1 6" stroke-linecap="round"/>')
     else:
         for i, (a, b, e) in enumerate(STORY + [NEXT]):
-            y = 440 + i * 37; now = i == 3; later = i == 4; c = PINK if now or later else AMBER
-            o.append(f'<circle cx="{P + 8}" cy="{y - 5.5}" r="13" fill="{c}" opacity="{0 if later else .3}"/><ellipse cx="{P + 8}" cy="{y - 5.5}" rx="6.5" ry="8" fill="{"none" if later else c}"' + (f' stroke="{c}" stroke-width="2" stroke-dasharray="3 3"/>' if later else "/>"))
-            o.append(LABEL.text(a, P + 30, y, 17, "#ff9dbd" if now or later else INK)); o.append(BODY.text(f"{b} {e}" if i in (3, 4) else f"{b}, {e}", P + 118, y, 18, INK))
+            y = 474 + i * 35; now = i == 3; later = i == 4; c = NOW if now or later else PAPER
+            o.append(f'<ellipse cx="{P + 8}" cy="{y - 6}" rx="6.5" ry="8" fill="{"none" if later else c}"' + (f' stroke="{c}" stroke-width="2" stroke-dasharray="3 3"/>' if later else "/>"))
+            o.append(BRUSH.text(a, P + 30, y, 23, GOLD if now or later else INK)); o.append(BODY.text(f"{b} {e}" if i in (3, 4) else f"{b}, {e}", P + 128, y - 1, 17.5, INK))
     mx, my = cx + 261 * k, cy + 71 * k; bx, by = bud
-    o.append(lantern(bx, by - 2, PINK, False)); reach = f"M{mx:.0f} {my:.0f}C{mx + (bx - mx) * .35:.0f} {my + 14:.0f} {mx + (bx - mx) * .6:.0f} {by + 48:.0f} {bx - 21:.0f} {by + 34:.0f}"
-    o.append(f'<path d="{reach}" fill="none" stroke="#ff6f9f" stroke-width="4.4" stroke-linecap="round" pathLength="100" stroke-dasharray="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0;100;100" keyTimes="0;.42;.46;.86;.9;1" dur="7s" repeatCount="indefinite" begin="-3.5s"/></path>')
-    o.append(chameleon(cx, cy, k, {"ink": "#1b1030"}, well))
+    o.append(lantern(bx, by - 2, GOLD, False)); reach = f"M{mx:.0f} {my:.0f}C{mx + (bx - mx) * .35:.0f} {my + 14:.0f} {mx + (bx - mx) * .6:.0f} {by + 48:.0f} {bx - 21:.0f} {by + 34:.0f}"
+    o.append(f'<path d="{reach}" fill="none" stroke="#ffb7a3" stroke-width="4.6" stroke-linecap="round" pathLength="100" stroke-dasharray="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0;100;100" keyTimes="0;.42;.46;.86;.9;1" dur="7s" repeatCount="indefinite" begin="-3.5s"/></path>')
+    o.append(f'<g filter="url(#ink)">{chameleon(cx, cy, k, {"ink": BLACK}, well)}</g>')
     drops = "".join(f"M{x} {y}l{-l * .2:.1f} {l}" for x, y, l in ((r.randint(0, W + 40), r.randint(-90, H), r.randint(12, 24)) for _ in range(70 if wide else 60)))
-    o.append(f'<path class="rain" d="{drops}" stroke="#cfe4ff" stroke-opacity=".26" stroke-width="1.3" stroke-linecap="round"/></g>')
+    o.append(f'<path class="rain" d="{drops}" stroke="#ffe9dc" stroke-opacity=".28" stroke-width="1.3" stroke-linecap="round"/></g>')
     if not well: say += ". Not answering: " + ", ".join(n for n, ok in up.items() if not ok)
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img"><title>{html.escape("Siddharth T. Selvan. " + say + ", " + when)}</title>{"".join(o)}</svg>\n'
 

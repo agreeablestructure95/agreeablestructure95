@@ -1,7 +1,7 @@
 <a href="https://agreeablestructure95.github.io/">
   <picture>
     <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/agreeablestructure95/agreeablestructure95/art/tall.svg">
-    <img src="https://raw.githubusercontent.com/agreeablestructure95/agreeablestructure95/art/wide.svg" width="100%" alt="Siddharth T. Selvan. I build machine learning and test it on data it has never seen. On a rainy neon street at night, a colour-changing chameleon walks a wire hung with lanterns: 2022, M.Tech starts at VIT Vellore; 2023, web intern at WorxWide; July 2026, AI intern at Bosch; and now, six projects built and tested. It is reaching for a lantern that isn't lit yet: July 2027, free for a full-time role. Below, a neon sign for each live demo is lit if the demo answered this morning.">
+    <img src="https://raw.githubusercontent.com/agreeablestructure95/agreeablestructure95/art/wide.svg" width="100%" alt="Siddharth T. Selvan. I build machine learning and test it on data it has never seen. On a rainy street under a red sky, a chameleon walks a wire hung with lanterns: 2022, M.Tech starts at VIT Vellore; 2023, web intern at WorxWide; July 2026, AI intern at Bosch; and now, six projects built and tested. It is reaching for a lantern that isn't lit yet: July 2027, free for a full-time role. Below, a lit sign for each live demo is lit if the demo answered this morning.">
   </picture>
 </a>
 
