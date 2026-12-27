@@ -10,10 +10,10 @@ import uharfbuzz as hb
 HERE = pathlib.Path(__file__).parent
 PAGES = "https://agreeablestructure95.github.io/"
 DEMOS = {
-    "Unmask": PAGES + "deepfake-detector/", "Tripwire": PAGES + "tripwire/", "Normative": "https://request-for-answers-six.vercel.app/api/ready",
+    "Unmask": PAGES + "deepfake-detector/", "Long Con": PAGES + "long-con/", "Tripwire": PAGES + "tripwire/", "Root Cause": PAGES + "root-cause/", "Normative": "https://request-for-answers-six.vercel.app/api/ready", "Code Three": PAGES + "code-three/", "Bullwhip": PAGES + "bullwhip/",
     "HoloCard": PAGES + "holocard-app/", "Paceline": PAGES + "paceline/",
 }
-STORY = [("2022", "M.Tech starts", "VIT Vellore"), ("2023", "Web intern", "WorxWide"), ("Jul 2026", "AI intern", "Bosch"), ("Now", "Six projects", "built and tested")]
+STORY = [("2022", "M.Tech starts", "VIT Vellore"), ("2023", "Web intern", "WorxWide"), ("Jul 2026", "AI intern", "Bosch"), ("Now", "Ten projects", "built and tested")]
 NEXT = ("Jul 2027", "Free for a", "full-time role")
 
 def answers(url):
@@ -159,5 +159,5 @@ if __name__ == "__main__":
     up = {n: answers(u) for n, u in DEMOS.items()}; print(up)
     for kind in ("wide", "tall"): (out / f"{kind}.svg").write_text(picture(kind, up, day), "utf8")
     for i, (n, ok) in enumerate(up.items()):
-        for kind, size in (("wide", (160, 54, 28)), ("tall", (134, 50, 24))): (out / f"{n.lower()}-{kind}.svg").write_text(sign(n, ok, i, *size), "utf8")
+        for kind, size in (("wide", (160, 54, 28)), ("tall", (134, 50, 24))): (out / f"{n.lower().replace(' ', '-')}-{kind}.svg").write_text(sign(n, ok, i, *size), "utf8")
     (out / "status.txt").write_text("".join(f"{n} {'answering' if ok else 'NOT ANSWERING'}\n" for n, ok in up.items()))
