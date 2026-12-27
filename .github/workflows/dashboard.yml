@@ -1,0 +1,26 @@
+name: Check the demos and redraw the dashboard
+on:
+  schedule: [{ cron: "37 2 * * *" }] # 08:07 in Bengaluru
+  workflow_dispatch:
+  push: { branches: [main], paths: ["dashboard/**", ".github/workflows/dashboard.yml"] }
+permissions: { contents: write }
+concurrency: { group: dashboard }
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install uharfbuzz==0.57.0
+      - run: python dashboard/draw.py out
+      # the pictures live on a branch of their own, so a new one each day doesn't pile up here
+      - run: |
+          cd out
+          git init -q -b art
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Dashboard for $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" art
+      # a failed run is what makes GitHub send an email
+      - name: Say so if a demo is down
+        run: "! grep 'NOT ANSWERING' out/status.txt"
