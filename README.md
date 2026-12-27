@@ -44,5 +44,5 @@ I learned that one on Unmask. Its first image model scored 0.98 because it had n
 
 ## Next
 
-- **Edge AI compression benchmark:** quantization, pruning and distillation on public models, with the size, speed and accuracy each one costs
+- **An attacker for AI agents:** one agent tries to trick another that can use email, files and a browser, to measure which defences hold
 - **Unmask v2:** a larger CLIP model, tested on datasets it has never met
