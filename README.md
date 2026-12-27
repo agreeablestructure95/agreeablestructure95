@@ -44,6 +44,5 @@ I learned that one on Unmask. Its first image model scored 0.98 because it had n
 
 ## Next
 
-- **Pin for Pin:** reads two chips' datasheets and says, pin by pin, whether one can replace the other
 - **Edge AI compression benchmark:** quantization, pruning and distillation on public models, with the size, speed and accuracy each one costs
 - **Unmask v2:** a larger CLIP model, tested on datasets it has never met
