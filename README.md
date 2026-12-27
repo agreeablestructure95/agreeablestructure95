@@ -1,15 +1,13 @@
 <a href="https://agreeablestructure95.github.io/">
   <picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agreeablestructure95/agreeablestructure95/art/tall-dark.svg">
-    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/agreeablestructure95/agreeablestructure95/art/tall-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agreeablestructure95/agreeablestructure95/art/wide-dark.svg">
-    <img src="https://raw.githubusercontent.com/agreeablestructure95/agreeablestructure95/art/wide-light.svg" width="100%" alt="Siddharth T. Selvan. I build machine learning and test it on data it has never seen. A colour-changing chameleon walks along a branch that marks 2022, M.Tech starts at VIT Vellore; 2023, web intern at WorxWide; July 2026, AI intern at Bosch; and now, six projects built and tested. It is reaching for July 2027, free for a full-time role. The corner shows how many live demos answered this morning.">
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/agreeablestructure95/agreeablestructure95/art/tall.svg">
+    <img src="https://raw.githubusercontent.com/agreeablestructure95/agreeablestructure95/art/wide.svg" width="100%" alt="Siddharth T. Selvan. I build machine learning and test it on data it has never seen. On a rainy neon street at night, a colour-changing chameleon walks a wire hung with lanterns: 2022, M.Tech starts at VIT Vellore; 2023, web intern at WorxWide; July 2026, AI intern at Bosch; and now, six projects built and tested. It is reaching for a lantern that isn't lit yet: July 2027, free for a full-time role. Below, a neon sign for each live demo is lit if the demo answered this morning.">
   </picture>
 </a>
 
 **[Portfolio](https://agreeablestructure95.github.io/)** · **[Résumé](https://agreeablestructure95.github.io/assets/Siddharth_Selvan_Resume.pdf)** · **[LinkedIn](https://www.linkedin.com/in/siddharth-thamarai-selvan-443687273/)** · **[Email](mailto:siddharth.selvan@gmail.com)**
 
-The chameleon checks my live demos every morning. If one is down, it goes grey and its eye droops until I fix it.
+Every sign on the street is a live demo. They are checked each morning, and if one doesn't answer, its light goes out and the chameleon goes grey until I fix it.
 
 ## Projects
 
