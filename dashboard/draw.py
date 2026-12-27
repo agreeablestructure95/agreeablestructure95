@@ -91,12 +91,13 @@ def swipe(x, y, w, h, seed):
         o.append(f"M{a:.0f} {yy - th / 2:.1f}Q{(a + e) / 2:.0f} {yy - th / 2 + lift - 5:.1f} {e:.0f} {yy - th * .2:.1f}L{e + r.uniform(4, 16):.0f} {yy:.1f}L{e - 6:.0f} {yy + th * .3:.1f}Q{(a + e) / 2:.0f} {yy + th / 2 + lift - 5:.1f} {a + 4:.0f} {yy + th / 2:.1f}Z")
     return f'<path d="{"".join(o)}" fill="{BLACK}"/>'
 
-def sign(name, x, y, w, h, on, i):
-    """A shop sign with the project's name on it. Its light is on while the demo answers."""
-    word = lambda fill, extra="": BRUSH.text(name, x + w / 2, y + h / 2 + 9, 27, fill, "middle", extra); board = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{BLACK}"/>'
-    frame = lambda c, t: f'<rect x="{x + 4.5}" y="{y + 4.5}" width="{w - 9}" height="{h - 9}" rx="2" fill="none" stroke="{c}" stroke-width="{t}"/>'
-    if not on: return board + frame("#4c4447", 2) + word("#6a6266")
-    return f'<g class="buzz" style="animation-delay:-{i * 2.7}s"><rect x="{x - 6}" y="{y - 6}" width="{w + 12}" height="{h + 12}" rx="12" fill="#ff3b2e" opacity=".55" filter="url(#haze)"/>{board}{frame("#ff3527", 2.8)}<g filter="url(#glow)">{word("#ff3527")}</g>{word(INK)}</g>'
+def sign(name, on, i, w, h, size):
+    """A shop sign with one project's name on it, in a file of its own so it can carry its own link. Lit while the demo answers."""
+    word = lambda fill: BRUSH.text(name, w / 2, h / 2 + size / 3, size, fill, "middle"); red = "#ff3527"
+    frame = lambda c, t: f'<rect x="5" y="5" width="{w - 10}" height="{h - 10}" rx="3" fill="none" stroke="{c}" stroke-width="{t}"/>'
+    lit = f'<g class="buzz"><g filter="url(#glow)">{frame(red, 2.6)}{word(red)}</g>{word(INK)}</g>' if on else frame("#5a5053", 2) + word("#8b8184")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img"><title>{name}{"" if on else ", live demo not answering"}</title><style>.buzz{{animation:buzz 13s -{i * 2.7}s infinite}}@keyframes buzz{{0%,91%,93%,95%,100%{{opacity:1}}92%{{opacity:.6}}94%{{opacity:.75}}}}@media (prefers-reduced-motion:reduce){{.buzz{{animation:none}}}}</style>'
+      f'<defs><filter id="glow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="3.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="{w}" height="{h}" rx="7" fill="{BLACK}"/>{lit}</svg>\n')
 
 def street(W, top, base, seed, quiet):
     """Two rows of buildings with a few people still awake."""
@@ -112,22 +113,17 @@ def street(W, top, base, seed, quiet):
     return "".join(o)
 
 def picture(kind, up, day):
-    wide = kind == "wide"; W, H = (860, 624) if wide else (400, 900); P = 36 if wide else 24; o = []; r = random.Random(7)
-    good = sum(up.values()); well = good == len(up); say = f"{good} of {len(up)} live demos answering"; when = f"checked {day.day} {day:%B %Y}"; ground = 552 if wide else 824
+    wide = kind == "wide"; W, H = (860, 548) if wide else (400, 706); P = 36 if wide else 24; o = []; r = random.Random(7)
+    good = sum(up.values()); well = good == len(up); say = f"{good} of {len(up)} live demos answering"; when = f"checked {day.day} {day:%B %Y}"; ground = 490 if wide else 638
     coat = ["#fff0da", "#f6c78f", "#dba578", "#f3e4d3", "#ffd08a", "#c98a5e"] if well else ["#77787d", "#8b8c91", "#66676c", "#808187", "#5d5e62", "#8f9095"]
     skin = "".join(f'<stop offset="{i / 5:.2f}" stop-color="{k}">' + f'<animate attributeName="stop-color" values="{";".join(coat[i:] + coat[:i] + [k])}" dur="18s" repeatCount="indefinite"/></stop>' for i, k in enumerate(coat))
     o.append(f'<style>.rain{{animation:fall .9s linear infinite}}@keyframes fall{{from{{transform:translate(18px,-90px)}}to{{transform:none}}}}.buzz{{animation:buzz 13s infinite}}@keyframes buzz{{0%,91%,93%,95%,100%{{opacity:1}}92%{{opacity:.6}}94%{{opacity:.75}}}}@media (prefers-reduced-motion:reduce){{.rain,.buzz{{animation:none}}}}</style>'
       f'<defs><radialGradient id="sky" gradientUnits="userSpaceOnUse" cx="{590 if wide else 190}" cy="{270 if wide else 345}" r="{560 if wide else 470}"><stop offset="0" stop-color="#ee1212"/><stop offset=".34" stop-color="#cf0405"/><stop offset=".72" stop-color="#ab0202"/><stop offset="1" stop-color="#7d0405"/></radialGradient><linearGradient id="wet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d0d"/><stop offset="1" stop-color="#0d0606"/></linearGradient>'
       f'<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="250" y2="10">{skin}</linearGradient><clipPath id="card"><rect width="{W}" height="{H}" rx="18"/></clipPath><filter id="haze" x="-60%" y="-90%" width="220%" height="280%"><feGaussianBlur stdDeviation="14"/></filter><filter id="glow" x="-20%" y="-70%" width="140%" height="240%"><feGaussianBlur stdDeviation="3.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2 5"/></filter><filter id="ink" x="-10%" y="-10%" width="125%" height="125%"><feDropShadow dx="6" dy="6" stdDeviation="0" flood-color="{BLACK}"/></filter></defs><g clip-path="url(#card)">')
     texts = (96, 240, 388, 560, 770); o.append(f'<rect width="{W}" height="{H}" fill="url(#sky)"/>{street(W, 225 if wide else 440, ground, 11 if wide else 5, (lambda x, y: 398 < y < 474 and any(abs(x + 3 - c) < 74 for c in texts)) if wide else (lambda x, y: y < 634))}')
-    signs = []; n = len(DEMOS)
-    if wide:
-        gap, w, h = 14, (W - 2 * P - 14 * (n - 1)) / n, 52; signs = [sign(k, P + i * (w + gap), ground - 66, w, h, up[k], i) for i, k in enumerate(DEMOS)]
-    else:
-        w, h = (W - 2 * P - 12) / 2, 50; spots = [(P, 0), (P + w + 12, 0), (P, 1), (P + w + 12, 1), (P + (w + 12) / 2, 2)]; signs = [sign(k, x, ground - 192 + row * 62, w, h, up[k], i) for i, (k, (x, row)) in enumerate(zip(DEMOS, spots))]
     o.append(f'<rect y="{ground}" width="{W}" height="{H - ground}" fill="url(#wet)"/>')
-    last = signs if wide else signs[2:]
-    o.append(f'<g opacity=".55" filter="url(#blur)" transform="translate(0 {2 * ground}) scale(1 -1)"><svg y="{ground - (H - ground)}" width="{W}" height="{H - ground}" viewBox="0 {ground - (H - ground)} {W} {H - ground}">{"".join(last)}</svg></g>' + "".join(signs))
+    pools = [(x, NOW if x == 560 else PAPER, .5) for x in texts[:4]] if wide else [(70, "#ff3b2e", .5), (190, NOW, .4), (320, "#ff3b2e", .5)]
+    o.append('<g filter="url(#blur)">' + "".join(f'<ellipse cx="{x}" cy="{ground + 8 + j * 13}" rx="{(34, 24, 30, 16)[j]}" ry="3.4" fill="{c}" opacity="{op * (1, .75, .5, .3)[j]:.2f}"/>' for x, c, op in pools for j in range(4)) + "</g>")
     if wide:
         o.append(swipe(16, 34, 738, 70, 4)); o.append(BRUSH.text("Siddharth T. Selvan", P + 4, 95, 82, INK)); o.append(BODY.text("I build machine learning and test it on data it has never seen.", P, 146, 20.5, INK))
         o.append(BRUSH.text(say, W - P, 141, 18.5, GOLD if well else INK, "end")); o.append(BODY.text(when, W - P, 161, 14, SOFT, "end"))
@@ -162,4 +158,6 @@ if __name__ == "__main__":
     out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True); day = dt.datetime.now(dt.timezone(dt.timedelta(hours=5.5))).date()
     up = {n: answers(u) for n, u in DEMOS.items()}; print(up)
     for kind in ("wide", "tall"): (out / f"{kind}.svg").write_text(picture(kind, up, day), "utf8")
+    for i, (n, ok) in enumerate(up.items()):
+        for kind, size in (("wide", (160, 54, 28)), ("tall", (134, 50, 24))): (out / f"{n.lower()}-{kind}.svg").write_text(sign(n, ok, i, *size), "utf8")
     (out / "status.txt").write_text("".join(f"{n} {'answering' if ok else 'NOT ANSWERING'}\n" for n, ok in up.items()))
