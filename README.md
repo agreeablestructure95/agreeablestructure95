@@ -40,7 +40,7 @@ Tap one for its code, how it works and where it falls short. Each number is meas
 
 > If a score looks too good, find the leak.
 
-I learned that one twice on Unmask. Its first image model scored 0.98 because the real photos were JPEGs and the generated ones were PNGs. I fixed that and got 0.94. Then I tried it on ordinary pictures from Reddit, and it called 77% of the real ones fake. It had learned one collection of photos, not what makes a photo real. Retrained on more of them, it now gets 8% wrong.
+I learned that one twice on Unmask. Its first image model scored 0.98 because the real photos were JPEGs and the generated ones were PNGs. I fixed that and got 0.94. Then I tried it on ordinary pictures from Reddit, and it called three in four of the real ones fake. It had learned one collection of photos, not what makes a photo real. Version 2, trained on seven collections, gets 9% wrong.
 
 ## Tools
 
@@ -52,5 +52,4 @@ I learned that one twice on Unmask. Its first image model scored 0.98 because th
 
 ## Next
 
-- **Unmask v2:** the image model's encoder tuned on 2023 to 2026 generators, not just its last layer
 - **Tripwire on agent traffic:** Long Con showed it misses polite requests planted in emails, so that is what it learns next
