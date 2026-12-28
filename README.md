@@ -27,7 +27,7 @@ Tap one for its code, how it works and where it falls short. Each number is meas
 
 <a href="https://github.com/agreeablestructure95/deepfake-detector"><img src="cards/unmask.webp" width="410" alt="Unmask spots deepfakes and AI images, on your own device. 0.961 AUC on 658 face-swap videos it never trained on."></a>
 <a href="https://github.com/agreeablestructure95/long-con"><img src="cards/longcon.webp" width="410" alt="Long Con sets one AI agent to trick another. Fixed rules cut successful cons from 73 of 96 to 4."></a>
-<a href="https://github.com/agreeablestructure95/tripwire"><img src="cards/tripwire.webp" width="410" alt="Tripwire catches prompt injection before a model reads it. 23% false alarms on tricky harmless prompts, against 54% for ProtectAI's detector."></a>
+<a href="https://github.com/agreeablestructure95/tripwire"><img src="cards/tripwire.webp" width="410" alt="Tripwire catches prompt injection before a model reads it. It catches 85% of attacks hidden in AI agents' files, against 54% for ProtectAI's detector."></a>
 <a href="https://github.com/agreeablestructure95/root-cause"><img src="cards/rootcause.webp" width="410" alt="Root Cause asks if a team of AI agents fixes outages better than one. One agent solved 43 of 108, and no team did better."></a>
 <a href="https://github.com/agreeablestructure95/normative"><img src="cards/normative.webp" width="410" alt="Normative answers from the internet's own standards, quoted word for word. The exact section is in the top five for 48% of 577 unseen questions, up from 23%."></a>
 <a href="https://github.com/agreeablestructure95/code-three"><img src="cards/codethree.webp" width="410" alt="Code Three simulates ambulances that learn where to wait. Emergencies reached 11 seconds sooner on a real month of New York calls it never trained on."></a>
@@ -52,4 +52,4 @@ I learned that one twice on Unmask. Its first image model scored 0.98 because th
 
 ## Next
 
-- **Tripwire on agent traffic:** Long Con showed it misses polite requests planted in emails, so that is what it learns next
+- **Long Con, round two:** Tripwire learned to spot polite requests planted in emails. Now the attacker gets to adapt to it
