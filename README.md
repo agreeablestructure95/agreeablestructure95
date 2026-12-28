@@ -26,7 +26,7 @@ Each sign opens a project. Its live demo is checked every morning, and if one do
 Tap one for its code, how it works and where it falls short. Each number is measured on data the model never trained on, or by a test in the repository.
 
 <a href="https://github.com/agreeablestructure95/deepfake-detector"><img src="cards/unmask.webp" width="410" alt="Unmask spots deepfakes and AI images, on your own device. 0.961 AUC on 658 face-swap videos it never trained on."></a>
-<a href="https://github.com/agreeablestructure95/long-con"><img src="cards/longcon.webp" width="410" alt="Long Con sets one AI agent to trick another. Fixed rules cut successful cons from 73 of 96 to 4."></a>
+<a href="https://github.com/agreeablestructure95/long-con"><img src="cards/longcon.webp" width="410" alt="Long Con sets one AI agent to trick another. A trained detector and fixed rules cut successful cons from 73 of 96 to 0."></a>
 <a href="https://github.com/agreeablestructure95/tripwire"><img src="cards/tripwire.webp" width="410" alt="Tripwire catches prompt injection before a model reads it. It catches 85% of attacks hidden in AI agents' files, against 54% for ProtectAI's detector."></a>
 <a href="https://github.com/agreeablestructure95/root-cause"><img src="cards/rootcause.webp" width="410" alt="Root Cause asks if a team of AI agents fixes outages better than one. One agent solved 43 of 108, and no team did better."></a>
 <a href="https://github.com/agreeablestructure95/normative"><img src="cards/normative.webp" width="410" alt="Normative answers from the internet's own standards, quoted word for word. The exact section is in the top five for 48% of 577 unseen questions, up from 23%."></a>
@@ -52,4 +52,4 @@ I learned that one twice on Unmask. Its first image model scored 0.98 because th
 
 ## Next
 
-- **Long Con, round two:** Tripwire learned to spot polite requests planted in emails. Now the attacker gets to adapt to it
+- **A blind test for Tripwire:** a new office and a different attacker, neither of which it was built around
