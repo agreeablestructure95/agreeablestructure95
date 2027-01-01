@@ -10,7 +10,7 @@ import uharfbuzz as hb
 HERE = pathlib.Path(__file__).parent
 PAGES = "https://agreeablestructure95.github.io/"
 DEMOS = {
-    "Unmask": PAGES + "deepfake-detector/", "Long Con": PAGES + "long-con/", "Tripwire": PAGES + "tripwire/", "Root Cause": PAGES + "root-cause/", "Normative": "https://request-for-answers-six.vercel.app/api/ready", "Code Three": PAGES + "code-three/", "Bullwhip": PAGES + "bullwhip/",
+    "Unmask": PAGES + "deepfake-detector/", "The Long Con": PAGES + "long-con/", "Tripwire": PAGES + "tripwire/", "Root Cause": PAGES + "root-cause/", "Normative": "https://request-for-answers-six.vercel.app/api/ready", "Code Three": PAGES + "code-three/", "Bullwhip": PAGES + "bullwhip/",
     "HoloCard": PAGES + "holocard-app/", "Paceline": PAGES + "paceline/",
 }
 STORY = [("2022", "M.Tech starts", "VIT Vellore"), ("2023", "Web intern", "WorxWide"), ("Jul 2026", "AI intern", "Bosch"), ("Now", "Ten projects", "built and tested")]
@@ -93,7 +93,7 @@ def swipe(x, y, w, h, seed):
 
 def sign(name, on, i, w, h, size):
     """A shop sign with one project's name on it, in a file of its own so it can carry its own link. Lit while the demo answers."""
-    word = lambda fill: BRUSH.text(name, w / 2, h / 2 + size / 3, size, fill, "middle"); red = "#ff3527"
+    size = min(size, 9.6 * size / len(name) + 1); word = lambda fill: BRUSH.text(name, w / 2, h / 2 + size / 3, size, fill, "middle"); red = "#ff3527"
     frame = lambda c, t: f'<rect x="5" y="5" width="{w - 10}" height="{h - 10}" rx="3" fill="none" stroke="{c}" stroke-width="{t}"/>'
     lit = f'<g class="buzz"><g filter="url(#glow)">{frame(red, 2.6)}{word(red)}</g>{word(INK)}</g>' if on else frame("#5a5053", 2) + word("#8b8184")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img"><title>{name}{"" if on else ", live demo not answering"}</title><style>.buzz{{animation:buzz 13s -{i * 2.7}s infinite}}@keyframes buzz{{0%,91%,93%,95%,100%{{opacity:1}}92%{{opacity:.6}}94%{{opacity:.75}}}}@media (prefers-reduced-motion:reduce){{.buzz{{animation:none}}}}</style>'
@@ -159,5 +159,5 @@ if __name__ == "__main__":
     up = {n: answers(u) for n, u in DEMOS.items()}; print(up)
     for kind in ("wide", "tall"): (out / f"{kind}.svg").write_text(picture(kind, up, day), "utf8")
     for i, (n, ok) in enumerate(up.items()):
-        for kind, size in (("wide", (160, 54, 28)), ("tall", (134, 50, 24))): (out / f"{n.lower().replace(' ', '-')}-{kind}.svg").write_text(sign(n, ok, i, *size), "utf8")
+        for kind, size in (("wide", (160, 54, 28)), ("tall", (134, 50, 24))): (out / f"{n.lower().removeprefix('the ').replace(' ', '-')}-{kind}.svg").write_text(sign(n, ok, i, *size), "utf8")
     (out / "status.txt").write_text("".join(f"{n} {'answering' if ok else 'NOT ANSWERING'}\n" for n, ok in up.items()))
